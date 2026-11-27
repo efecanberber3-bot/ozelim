@@ -1,0 +1,382 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<title>Belkız'a | Küçük Bir Sürpriz</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#071326;
+  --panel:#102641;
+  --blue:#b9dcff;
+  --text:#eef5ff;
+  --muted:#a8bad0;
+  --line:rgba(185,220,255,.17);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ margin:0;color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ background:radial-gradient(ellipse at 50% 0%,#193858,#0a1b30 45%,#071326 100%);
+ overflow-x:hidden;
+}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.container{width:min(1050px,91%);margin:auto}
+nav{
+ display:flex;justify-content:space-between;
+ padding:25px 0;color:var(--muted);
+ font-size:11px;letter-spacing:3px;
+ text-transform:uppercase
+}
+.hero{
+ min-height:82vh;display:grid;place-items:center;
+ text-align:center;padding:50px 0
+}
+.eyebrow{
+ color:var(--blue);font-size:11px;
+ letter-spacing:4px;text-transform:uppercase
+}
+h1{
+ font:600 clamp(55px,10vw,105px)/1.08 'Playfair Display',serif;
+ margin:25px 0
+}
+h1 em{color:var(--blue);font-weight:500}
+.lead{
+ max-width:560px;margin:auto;
+ color:#bdcde0;line-height:2;font-size:15px
+}
+.heart{
+ margin-top:40px;width:78px;height:78px;
+ border-radius:50%;border:1px solid #8ebde8;
+ background:#b9dcff12;color:var(--blue);
+ font-size:34px;cursor:pointer;
+ transition:.3s;box-shadow:0 0 45px #80bfff22
+}
+.heart:hover{transform:scale(1.12)}
+.hint{font-size:10px;color:#8198b2;letter-spacing:2px;margin-top:15px}
+section{padding:75px 0;border-top:1px solid #ffffff10}
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:var(--blue);letter-spacing:3px}
+.heading h2{font:500 clamp(30px,5vw,46px) 'Playfair Display';margin:12px 0}
+.heading p{font-size:13px;color:var(--muted);line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.tile,.card{
+ border:1px solid var(--line);
+ background:linear-gradient(145deg,#173452cc,#0b1d32dd);
+ border-radius:18px;padding:24px
+}
+.tile{cursor:pointer;transition:.25s}
+.tile:hover{transform:translateY(-4px);border-color:#b9dcff66}
+.tile small{color:#8fb8df;letter-spacing:2px}
+.tile h3{font:500 23px 'Playfair Display';margin:17px 0 8px}
+.tile p{font-size:12px;color:var(--muted);line-height:1.7}
+.reveal{display:none;color:var(--blue);line-height:1.8;font-size:13px;border-top:1px solid var(--line);padding-top:13px}
+.tile.open .reveal{display:block}
+.counter{text-align:center;padding:35px 15px}
+.numbers{display:flex;justify-content:center;gap:clamp(15px,4vw,40px);margin:28px 0}
+.unit strong{display:block;font:600 clamp(30px,6vw,49px) 'Playfair Display';color:var(--blue)}
+.unit span{font-size:10px;color:var(--muted);letter-spacing:2px}
+.letter{text-align:center;max-width:720px;margin:auto;padding:40px}
+.letter h3{font:500 31px 'Playfair Display'}
+.letter p{color:#c5d5e7;line-height:2;font-size:14px}
+.button{
+ border:1px solid #b9dcff66;background:#b9dcff12;
+ color:var(--blue);padding:12px 23px;
+ border-radius:30px;cursor:pointer;margin-top:18px;
+ transition:.2s
+}
+.button:hover{background:#b9dcff25}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.photo{
+ aspect-ratio:4/5;border:1px dashed #b9dcff55;
+ border-radius:16px;display:grid;place-items:center;
+ position:relative;overflow:hidden;background:#102641
+}
+.photo img{position:absolute;width:100%;height:100%;object-fit:cover}
+.photo label{cursor:pointer;text-align:center;color:var(--muted);z-index:1}
+.photo label b{display:block;font:30px 'Playfair Display';color:var(--blue)}
+.photo input{display:none}
+.secret{text-align:center;max-width:550px;margin:auto;padding:30px}
+.secret input{
+ background:#071326;border:1px solid var(--line);
+ color:white;padding:14px;border-radius:30px;
+ text-align:center;width:min(260px,100%);outline:none
+}
+#secretResult{color:var(--blue);margin-top:20px;min-height:25px}
+footer{text-align:center;padding:50px 0;color:#8298b1;font-size:11px}
+.modal,.final{
+ position:fixed;inset:0;display:none;place-items:center;
+ z-index:10;background:#020916eF;backdrop-filter:blur(12px);
+ padding:20px;text-align:center
+}
+.modal.show,.final.show{display:grid}
+.modal-content{
+ max-width:540px;padding:40px 25px;
+ background:#112b47;border:1px solid var(--line);
+ border-radius:22px
+}
+.modal h2,.final h2{font:500 clamp(38px,8vw,65px) 'Playfair Display'}
+.modal p,.final p{color:#c5d5e7;line-height:2}
+.final{background:radial-gradient(ellipse at center,#193d63,#071326 75%)}
+.final-content{max-width:650px}
+.signature{color:var(--blue);font:italic 23px 'Playfair Display'}
+@media(max-width:700px){
+ .grid{grid-template-columns:1fr}
+ .gallery{grid-template-columns:repeat(2,1fr)}
+ .hero{min-height:75vh}
+ .numbers{gap:14px}
+ .letter{padding:25px 15px}
+}
+@media(prefers-reduced-motion:reduce){
+ *{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+
+<div class="container">
+<nav>
+ <span>✦ Küçük Bir Not</span>
+ <span>13 · 11 · 2026</span>
+</nav>
+
+<header class="hero">
+ <div>
+  <div class="eyebrow">Sadece Belkız için hazırlandı</div>
+  <h1>Merhaba,<br><em>Belkız.</em></h1>
+  <p class="lead">
+   Bazen birine güzel bir şey söylemek istersin
+   ama kelimeler tam yetmez. Ben de sana küçük,
+   yıldızlı bir köşe hazırlamak istedim.
+  </p>
+  <button class="heart" id="heart">♡</button>
+  <div class="hint">KALBE DOKUN · KÜÇÜK BİR SÜRPRİZ VAR</div>
+ </div>
+</header>
+
+<section>
+ <div class="heading">
+  <small>01 / KÜÇÜK NOTLAR</small>
+  <h2>Biraz gülümse diye</h2>
+  <p>Her kutunun içinde sana bırakılmış minicik bir not var.</p>
+ </div>
+ <div class="grid">
+  <article class="tile">
+   <small>NOT 01</small><h3>Gülüşün</h3>
+   <p>Bazı şeyler insanın gününü güzelleştirir.</p>
+   <div class="reveal">Senin gülüşün de onlardan biri. Bunu bil istedim. ♡</div>
+  </article>
+  <article class="tile">
+   <small>NOT 02</small><h3>Tanımak</h3>
+   <p>En güzel tarafı, daha keşfedilecek çok şey olması.</p>
+   <div class="reveal">Daha yolun başındayız. Seni tanımak ve yeni şeyler keşfetmek hoşuma gidiyor.</div>
+  </article>
+  <article class="tile">
+   <small>NOT 03</small><h3>Bir mesaj</h3>
+   <p>Bazen ekranda ismini görmek bile yeter.</p>
+   <div class="reveal">Senden gelen küçücük bir mesajın yüzümde kocaman bir gülümseme oluşturduğunu bil istedim.</div>
+  </article>
+  <article class="tile">
+   <small>NOT 04</small><h3>Heyecan</h3>
+   <p>Her şeyin başında olmak güzel.</p>
+   <div class="reveal">Henüz yolun başındayız ama birlikte güzel anılar biriktirecek olmak hoşuma gidiyor.</div>
+  </article>
+  <article class="tile">
+   <small>NOT 05</small><h3>Olduğun gibi</h3>
+   <p>Gösterişe gerek yok.</p>
+   <div class="reveal">Kendin olman yeter. En güzel şeylerden biri de bu zaten.</div>
+  </article>
+  <article class="tile">
+   <small>NOT 06</small><h3>Şimdilik</h3>
+   <p>Büyük sözler yerine küçük mutluluklar.</p>
+   <div class="reveal">Bol bol gülmek, güzel vakit geçirmek ve birbirimizi daha iyi tanımak dileğiyle.</div>
+  </article>
+ </div>
+</section>
+
+<section>
+ <div class="heading">
+  <small>02 / BAŞLANGICIMIZ</small>
+  <h2>Küçük bir tarih</h2>
+  <p>Her güzel şeyin bir başlangıcı var. Bizimki de burada dursun.</p>
+ </div>
+ <div class="card counter">
+  <div style="color:var(--muted);font-size:11px;letter-spacing:2px">13 KASIM 2026'DAN BERİ</div>
+  <div class="numbers">
+   <div class="unit"><strong id="days">00</strong><span>GÜN</span></div>
+   <div class="unit"><strong id="hours">00</strong><span>SAAT</span></div>
+   <div class="unit"><strong id="minutes">00</strong><span>DAKİKA</span></div>
+   <div class="unit"><strong id="seconds">00</strong><span>SANİYE</span></div>
+  </div>
+  <div style="color:var(--muted);font-size:12px">Güzel şeyler aceleye gelmez. Tadını çıkaralım. ✦</div>
+ </div>
+</section>
+
+<section>
+ <div class="heading">
+  <small>03 / EFE'DEN</small>
+  <h2>Sana küçük bir mektup</h2>
+  <p>Abartısız, olduğu gibi ve içten.</p>
+ </div>
+ <div class="card letter">
+  <div style="font-size:28px;color:var(--blue)">✧</div>
+  <h3>Belkız'a…</h3>
+  <p>
+   Senin ne kadar güzel ve tatlı olduğunu kelimeler ile
+   anlatmak zor ama bu site belki azda olsa sana olan
+   sevgimi gösterebilir. Daha çok yeniyiz; o yüzden
+   büyük büyük sözler vermek yerine, seni tanımaya ve
+   birlikte güzel anlar yaşamaya devam etmek istiyorum.
+   Umarım bu küçük sürpriz yüzünde bir tebessüm bırakır.
+  </p>
+  <button class="button" id="readLetter">Mektubu tekrar oku</button>
+ </div>
+</section>
+
+<section>
+ <div class="heading">
+  <small>04 / ANI KÖŞESİ</small>
+  <h2>Fotoğraflarımız</h2>
+  <p>Birlikte çekildiğiniz fotoğrafları buraya ekleyebilirsin.</p>
+ </div>
+ <div class="gallery">
+  <div class="photo"><label><b>＋</b>İlk fotoğraf<input type="file" accept="image/*"></label></div>
+  <div class="photo"><label><b>＋</b>Güzel bir an<input type="file" accept="image/*"></label></div>
+  <div class="photo"><label><b>＋</b>Birlikte<input type="file" accept="image/*"></label></div>
+ </div>
+ <p style="text-align:center;color:var(--muted);font-size:11px">Fotoğraflar seçildiğinde bu tarayıcıda önizlenir.</p>
+</section>
+
+<section>
+ <div class="heading">
+  <small>05 / GİZLİ KÖŞE</small>
+  <h2>Sana sakladığım bir şey var</h2>
+  <p>İpucu: Bazen duyması en güzel olan cümle en basit olandır.</p>
+ </div>
+ <div class="card secret">
+  <input id="password" placeholder="Küçük şifreyi yaz…" autocomplete="off">
+  <br><button class="button" id="unlock">Sürprizi aç</button>
+  <div id="secretResult"></div>
+ </div>
+</section>
+
+<footer>
+ <div style="font-size:22px;color:var(--blue)">♡</div>
+ Biraz Efe'den, tamamen Belkız'a.<br><br>
+ GÜZEL ŞEYLER KÜÇÜK BAŞLAR · 2026
+</footer>
+</div>
+
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <div style="font-size:30px;color:var(--blue)">♡</div>
+  <h2>İyi ki varsın, Belkız.</h2>
+  <p>Senin ne kadar güzel ve tatlı olduğunu kelimeler ile anlatmak zor ama bu site belki azda olsa sana olan sevgimi gösterebilir.</p>
+  <button class="button" id="closeModal">Gülümsemeye devam et</button>
+ </div>
+</div>
+
+<div class="final" id="final">
+ <div class="final-content">
+  <div class="eyebrow">KÜÇÜK SÜRPRİZİN AÇILDI</div>
+  <h2>İyi ki tanışmışız,<br><em style="color:var(--blue)">Belkız.</em></h2>
+  <p>
+   Her şey daha çok yeni. Acelemiz yok.
+   Güzel sohbetler, içten gülüşler ve birlikte
+   biriktireceğimiz küçük anlar olsun.
+   Bu site de başlangıcımıza tatlı bir hatıra olarak kalsın.
+  </p>
+  <div class="signature">— Efe ♡</div>
+  <button class="button" id="back">Başa dön</button>
+ </div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+
+document.querySelectorAll('.tile').forEach(tile=>{
+ tile.addEventListener('click',()=>tile.classList.toggle('open'));
+});
+
+function updateCounter(){
+ const start=new Date(2026,10,13,0,0,0);
+ let diff=Math.max(0,new Date()-start);
+ const days=Math.floor(diff/86400000);
+ diff-=days*86400000;
+ const hours=Math.floor(diff/3600000);
+ diff-=hours*3600000;
+ const minutes=Math.floor(diff/60000);
+ const seconds=Math.floor((diff%60000)/1000);
+ $('#days').textContent=String(days).padStart(2,'0');
+ $('#hours').textContent=String(hours).padStart(2,'0');
+ $('#minutes').textContent=String(minutes).padStart(2,'0');
+ $('#seconds').textContent=String(seconds).padStart(2,'0');
+}
+updateCounter();
+setInterval(updateCounter,1000);
+
+function openModal(){$('#modal').classList.add('show')}
+function closeModal(){$('#modal').classList.remove('show')}
+$('#heart').addEventListener('click',openModal);
+$('#readLetter').addEventListener('click',openModal);
+$('#closeModal').addEventListener('click',closeModal);
+
+$('#unlock').addEventListener('click',()=>{
+ const value=$('#password').value.trim().toLocaleLowerCase('tr-TR');
+ if(['seni seviyorum','belkız','belkiz'].includes(value)){
+  $('#secretResult').textContent='Sürpriz hazır… ♡';
+  setTimeout(()=>$('#final').classList.add('show'),500);
+ }else{
+  $('#secretResult').textContent='İpucu: Sana söylemekten çekinmediğim üç kelime…';
+ }
+});
+$('#password').addEventListener('keydown',e=>{
+ if(e.key==='Enter')$('#unlock').click();
+});
+$('#back').addEventListener('click',()=>$('#final').classList.remove('show'));
+
+document.querySelectorAll('.photo input').forEach(input=>{
+ input.addEventListener('change',e=>{
+  const file=e.target.files[0];
+  if(!file)return;
+  const box=e.target.closest('.photo');
+  let img=box.querySelector('img');
+  if(!img){img=document.createElement('img');box.appendChild(img)}
+  img.src=URL.createObjectURL(file);
+  box.querySelector('label').style.opacity='0';
+ });
+});
+
+const canvas=$('#stars');
+const ctx=canvas.getContext('2d');
+let stars=[];
+function resize(){
+ canvas.width=innerWidth*devicePixelRatio;
+ canvas.height=innerHeight*devicePixelRatio;
+ ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+ stars=Array.from({length:Math.min(130,Math.floor(innerWidth/7))},()=>({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  r:Math.random()*1.3+.2,a:Math.random()*.65+.15,p:Math.random()*6
+ }));
+}
+function draw(){
+ ctx.clearRect(0,0,innerWidth,innerHeight);
+ stars.forEach(s=>{
+  s.p+=.008;
+  ctx.globalAlpha=s.a*(.72+.28*Math.sin(s.p));
+  ctx.fillStyle='#d7eaff';
+  ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+ });
+ ctx.globalAlpha=1;
+ requestAnimationFrame(draw);
+}
+addEventListener('resize',resize);
+resize();draw();
+</script>
+</body>
+</html>
